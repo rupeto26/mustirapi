@@ -1,0 +1,63 @@
+name: mustirapi-v3
+services:
+  app:
+    image: mustirapi-v3-app
+    build:
+      context: .
+      args:
+        LOCAL_UID: ${LOCAL_UID:-1000}
+        LOCAL_GID: ${LOCAL_GID:-1000}
+    container_name: mustirapi-v3-app
+    restart: unless-stopped
+    ports:
+      - "127.0.0.1:8033:80"
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8033
+      APP_PUBLIC_PATH: /var/www/html/public
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      SESSION_SECURE_COOKIE: "false"
+      ARCHIVE_STORAGE_ROOT: /var/www/html/storage/app/private
+    volumes:
+      - ./.env:/var/www/html/.env:ro
+      - ./storage:/var/www/html/storage
+    depends_on:
+      mysql:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "curl", "-fsS", "http://localhost/up"]
+      interval: 10s
+      timeout: 5s
+      retries: 12
+      start_period: 30s
+  backup-worker:
+    image: mustirapi-v3-app
+    container_name: mustirapi-v3-backup-worker
+    restart: unless-stopped
+    stop_signal: SIGTERM
+    stop_grace_period: 65m
+    environment:
+      APP_ENV: local
+      APP_DEBUG: "false"
+      APP_URL: http://localhost:8033
+      DB_CONNECTION: mysql
+      DB_HOST: mysql
+      DB_PORT: "3306"
+      ARCHIVE_STORAGE_ROOT: /var/www/html/storage/app/private
+    volumes:
+      - ./.env:/var/www/html/.env:ro
+      - ./storage:/var/www/html/storage
+    depends_on:
+      app:
+        condition: service_healthy
+    command: ["setpriv", "--reuid=www-data", "--regid=www-data", "--init-groups", "php", "artisan", "queue:work", "database", "--queue=backups", "--timeout=3600", "--tries=3", "--sleep=3", "--max-time=7200"]
+  mysql:
+    extends:
+      file: compose.mysql.yml
+      service: mysql
+volumes:
+  mysql_data:
+    name: mustirapi_v3_mysql_data

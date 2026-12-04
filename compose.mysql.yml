@@ -1,0 +1,19 @@
+services:
+  mysql:
+    image: mysql:8.4
+    container_name: mustirapi-v3-mysql
+    restart: unless-stopped
+    env_file:
+      - .runtime/mysql.env
+    ports:
+      - "127.0.0.1:33069:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+    healthcheck:
+      test: ["CMD", "mysqladmin", "ping", "-h", "127.0.0.1", "--silent"]
+      interval: 5s
+      timeout: 3s
+      retries: 30
+volumes:
+  mysql_data:
+    name: mustirapi_v3_mysql_data

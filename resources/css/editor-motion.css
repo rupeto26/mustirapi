@@ -1,0 +1,57 @@
+/* Editor motion follows PLUS's letter editor, adapted to archive sections. */
+.plus-shell .archive-editor-hero.page-heading {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    display: block;
+    padding: 28px 32px;
+    margin-bottom: 24px;
+    border: 1px solid var(--archive-tone-3);
+    border-radius: 18px;
+    background: radial-gradient(ellipse at 90% 0, var(--archive-tone-4), transparent 65%), linear-gradient(120deg, var(--archive-tone-2), var(--archive-tone-3));
+    color: #fff;
+    box-shadow: 0 16px 35px -24px color-mix(in srgb, var(--archive-tone-2) 62.7%, transparent);
+}
+.archive-hero-copy { position: relative; z-index: 1; max-width: 78%; }
+.plus-shell .archive-editor-hero.page-heading h1 { color: #fff; font-size: clamp(23px, 2.5vw, 30px); letter-spacing: -.7px; margin: 10px 0; }
+.plus-shell .archive-editor-hero.page-heading p { color: var(--archive-tone-9); font-size: 14px; margin: 0; line-height: 1.6; }
+.archive-editor-shortcuts { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 22px; }
+.archive-editor-shortcuts button { display: inline-flex; align-items: center; gap: 9px; padding: 9px 12px; border: 1px solid #ffffff30; border-radius: 8px; background: #ffffff0c; color: var(--archive-tone-9); font: inherit; font-size: 12px; cursor: pointer; transition: background 180ms ease, border-color 180ms ease; }
+.archive-editor-shortcuts button:hover, .archive-editor-shortcuts button:focus-visible { background: #ffffff20; border-color: var(--archive-tone-8); }
+.archive-editor-shortcuts button:focus-visible { outline: 2px solid var(--archive-tone-8); outline-offset: 3px; }
+.archive-editor-shortcuts button svg { color: #c8ddac; flex-shrink: 0; }
+.archive-hero-art { position: absolute; right: 12px; top: calc(50% - 100px); width: 200px; height: 200px; transform: translate(var(--surface-x, 0px), calc(var(--surface-y, 0px) + var(--surface-scroll, 0px))); transition: transform 180ms ease-out; pointer-events: none; }
+.archive-hero-art i { position: absolute; inset: 14px; border: 1px solid color-mix(in srgb, var(--archive-tone-8) 25.1%, transparent); background: color-mix(in srgb, var(--archive-tone-8) 3.1%, transparent); border-radius: 32px; transform: rotate(-20deg); }
+.archive-hero-art i:nth-child(2) { inset: 32px; transform: rotate(-5deg); }
+.archive-hero-art i:nth-child(3) { inset: 50px; transform: rotate(10deg); background: #e8c99110; border-color: #e8c99160; }
+.archive-hero-art svg { position: absolute; inset: 65px; width: 70px; height: 70px; fill: none; stroke: var(--archive-tone-9); stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; }
+.plus-shell .archive-editor .archive-section { --section-accent: var(--archive-tone-4); border-radius: 14px; border-top: 3px solid var(--section-accent); scroll-margin-top: 92px; box-shadow: 0 8px 24px -20px color-mix(in srgb, var(--archive-tone-2) 31.4%, transparent); transition: border-color 200ms ease, box-shadow 200ms ease; animation: archive-section-in 420ms ease-out backwards; }
+.plus-shell .archive-editor .section-information { --section-accent: #ab8236; animation-delay: 50ms; }
+.plus-shell .archive-editor .section-metadata { --section-accent: #298269; animation-delay: 100ms; }
+.plus-shell .archive-editor .section-files { --section-accent: var(--archive-tone-3); animation-delay: 150ms; }
+.plus-shell .archive-editor .section-title { padding-bottom: 14px; margin-bottom: 18px; border-bottom: 1px solid var(--archive-tone-9); }
+.plus-shell .archive-editor .section-information .step { background: #fbf1dd; color: #8b641f; }
+.plus-shell .archive-editor .section-metadata .step { background: #e8f5ef; color: #246d55; }
+.plus-shell .archive-editor .section-files .step { background: var(--archive-tone-9); color: var(--archive-tone-4); }
+.plus-shell .archive-editor .archive-section:focus-within, .plus-shell .archive-editor .archive-section:focus { border-color: var(--section-accent); box-shadow: 0 8px 24px -18px color-mix(in srgb, var(--archive-tone-3) 37.6%, transparent); }
+.plus-shell .archive-editor .archive-section:focus { outline: 2px solid var(--section-accent); outline-offset: 3px; }
+.archive-editor input, .archive-editor textarea, .archive-editor select { background: var(--archive-tone-10); transition: background 180ms ease, border-color 180ms ease, box-shadow 180ms ease; }
+.archive-editor input:focus, .archive-editor textarea:focus, .archive-editor select:focus { background: #fff; }
+.plus-shell .archive-editor .form-actions { position: sticky; bottom: 58px; z-index: 4; background: #fff; border: 1px solid var(--archive-tone-8); border-radius: 10px; padding: 16px 20px; box-shadow: 0 -6px 24px -16px color-mix(in srgb, var(--archive-tone-2) 33.3%, transparent); }
+.archive-editor .selected-file { animation: archive-section-in 240ms ease-out both; }
+@keyframes archive-section-in { from { opacity: 0; transform: translateY(8px); } to { opacity: 1; transform: none; } }
+@media (max-width: 640px) {
+    .plus-shell .archive-editor-hero.page-heading { padding: 24px 20px; }
+    .archive-hero-copy { max-width: 100%; }
+    .archive-hero-art { opacity: .12; right: -70px; }
+    .archive-editor-shortcuts { gap: 6px; }
+    .archive-editor-shortcuts button { padding: 8px; }
+    .plus-shell .archive-editor .form-actions { bottom: 64px; flex-wrap: wrap; padding: 12px; }
+    .archive-editor .form-actions .primary { flex: 1; }
+}
+@media (prefers-reduced-motion: reduce) {
+    .archive-hero-art, .archive-editor-shortcuts button, .plus-shell .archive-editor .archive-section,
+    .archive-editor input, .archive-editor textarea, .archive-editor select,
+        .archive-editor .selected-file { transition: none; animation: none; }
+    .archive-hero-art { transform: none; }
+}

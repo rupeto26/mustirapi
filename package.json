@@ -1,0 +1,27 @@
+{
+    "name": "mustirapi",
+    "version": "1.1.0",
+    "private": true,
+    "type": "module",
+    "scripts": {
+        "dev": "vite",
+        "mockup": "vite --config mockup/vite.config.js",
+        "mockup:build": "vite build --config mockup/vite.config.js --outDir ../dist/mockup --emptyOutDir",
+        "build": "vite build",
+        "test:js": "node --test tests/Js/*.test.js"
+    },
+    "dependencies": {
+        "@fontsource-variable/dm-sans": "^5.3.0",
+        "@fontsource-variable/manrope": "^5.3.0",
+        "lucide-vue-next": "^0.468.0",
+        "vue": "^3.5.0",
+        "vue-router": "^4.5.0"
+    },
+    "devDependencies": {
+        "@playwright/test": "^1.63.0",
+        "@vitejs/plugin-vue": "^6.0.0",
+        "laravel-vite-plugin": "^2.0.0",
+        "prettier": "^3.9.8",
+        "vite": "^7.0.0"
+    }
+}

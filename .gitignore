@@ -1,0 +1,37 @@
+# Rahasia & konfigurasi lokal
+.env
+.env.*
+!.env.example
+.runtime/
+auth.json
+
+# Dependensi & hasil build
+/vendor/
+/node_modules/
+/public/build/
+/public/hot
+/public/storage
+
+# Data: dump database, arsip, log, cache
+*.sql
+*.sql.gz
+/storage/*.key
+/storage/app/*
+/storage/framework/cache/*
+/storage/framework/sessions/*
+/storage/framework/views/*
+/storage/framework/testing/*
+/storage/logs/*
+/bootstrap/cache/*.php
+
+# Paket rilis & catatan pemindahan berisi data
+/deploy/
+README-WINDOWS.txt
+
+# Lain-lain
+.phpunit.result.cache
+.phpunit.cache
+/.idea
+/.vscode
+.DS_Store
+Thumbs.db

@@ -1,0 +1,4 @@
+#!/usr/bin/env bash
+# Local fallback only when the workstation lacks PDO drivers. Not used on hosting.
+project_root="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
+exec php -d extension="$project_root"/.runtime/php/usr/lib/php/20250925/pdo_sqlite.so -d extension="$project_root"/.runtime/php/usr/lib/php/20250925/sqlite3.so -d extension="$project_root"/.runtime/php/usr/lib/php/20250925/mysqlnd.so -d extension="$project_root"/.runtime/php/usr/lib/php/20250925/pdo_mysql.so "$@"

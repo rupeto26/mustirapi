@@ -1,0 +1,75 @@
+/* Token grafik Dashboard Arsip. Nilai berasal dari palet dataviz yang tervalidasi
+   (slot kategorikal 1–5 lulus uji CVD & normal-vision pada permukaan putih).
+   Teks selalu memakai token teks, bukan warna seri. */
+.viz {
+    --viz-surface: #ffffff;
+    --viz-grid: var(--archive-tone-9);
+    --viz-axis: var(--archive-tone-9);
+    --viz-text-1: var(--archive-tone-2);
+    --viz-text-2: var(--archive-tone-3);
+    --viz-text-3: var(--archive-tone-3);
+    --viz-series-1: var(--archive-tone-5);
+    --viz-series-2: #eb6834;
+    --viz-series-3: #1baf7a;
+    --viz-series-4: #eda100;
+    --viz-series-5: #e87ba4;
+    --viz-other: var(--archive-tone-7);
+    --viz-emphasis: var(--archive-tone-3);
+    --viz-track: var(--archive-tone-9);
+    /* Ramp sekuensial biru (100 → 700). */
+    --viz-seq-0: var(--archive-tone-10);
+    --viz-seq-1: var(--archive-tone-8);
+    --viz-seq-2: var(--archive-tone-7);
+    --viz-seq-3: var(--archive-tone-5);
+    --viz-seq-4: var(--archive-tone-4);
+    --viz-seq-5: var(--archive-tone-2);
+    --viz-good-text: #006300;
+    --viz-warning: #fab219;
+    --viz-critical: #d03b3b;
+    position: relative;
+    margin: 0;
+    color: var(--viz-text-1);
+}
+.viz-tooltip {
+    position: absolute;
+    z-index: 6;
+    min-width: 120px;
+    padding: 8px 10px;
+    border: 1px solid var(--archive-tone-9);
+    border-radius: 8px;
+    background: #fff;
+    box-shadow: 0 10px 24px -14px rgb(15 23 42 / 40%);
+    pointer-events: none;
+    white-space: nowrap;
+    transform: translate(-50%, calc(-100% - 10px));
+}
+/* Nilai memimpin, label mengikuti. */
+.viz-tooltip strong {
+    display: block;
+    font-size: 15px;
+    color: var(--viz-text-1);
+}
+.viz-tooltip span {
+    display: block;
+    margin-top: 2px;
+    font-size: 11.5px;
+    color: var(--viz-text-2);
+}
+.viz-empty {
+    display: grid;
+    place-items: center;
+    min-height: 140px;
+    font-size: 12.5px;
+    color: var(--viz-text-3);
+}
+.viz :focus-visible {
+    outline: 3px solid var(--archive-tone-8);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .viz * {
+        animation: none !important;
+        transition: none !important;
+    }
+}

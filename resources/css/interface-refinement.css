@@ -1,0 +1,86 @@
+/* Operasional arsip: satu hierarki, permukaan tenang, status tetap terlihat. */
+.plus-shell {
+    --ui-heading: 18px;
+    --ui-gap: 16px;
+    --ui-radius: 10px;
+}
+.plus-shell ::selection { background: #f4c54266; color: var(--archive-ink); }
+.plus-shell input, .plus-shell textarea { caret-color: var(--archive-focus); }
+.plus-shell :is(h1,h2,h3) { text-wrap: balance; }
+.plus-shell .panel { border-radius: var(--ui-radius); box-shadow: none; background: var(--archive-surface); }
+.plus-shell .panel-heading h2 { font-size: var(--ui-heading); font-weight: 600; }
+.plus-shell .btn { box-shadow: none; }
+.plus-shell .modal { background: var(--archive-surface); }
+.plus-shell .modal-backdrop { backdrop-filter: none; }
+.plus-shell .table-wrap table thead th,
+.plus-shell .table-wrap table thead th:last-child {
+    background: var(--archive-paper); color: var(--archive-muted);
+    padding: 12px 16px; font-weight: 600; border-bottom: 1px solid var(--archive-border);
+}
+.plus-shell .cell-secondary { color: var(--archive-muted); }
+.plus-shell .table-wrap table tbody td { padding: 13px 16px; }
+.plus-shell .table-wrap table tbody tr { animation: none; }
+.plus-shell .table-wrap table tbody td:first-child,
+.plus-shell .table-wrap table tbody tr:hover td:first-child,
+.plus-shell .table-wrap table tbody tr:focus-within td:first-child { box-shadow: none; }
+.plus-shell .table-wrap table tbody tr:hover td,
+.plus-shell .table-wrap table tbody tr:focus-within td { background-image: none; background-color: var(--archive-tone-10); }
+.plus-shell .table-wrap table tbody tr:nth-child(even):not(:hover):not(:focus-within) td { background: var(--archive-surface); }
+.plus-shell .archive-index .archive-index-hero {
+    background: transparent; padding: 8px 0 20px; min-height: 0;
+    border-radius: 0; border-bottom: 1px solid var(--archive-border);
+    gap: 14px; box-shadow: none;
+}
+.plus-shell .archive-index .archive-index-emblem {
+    width: 40px; height: 40px; background: transparent; border: 0; border-radius: 0;
+}
+.plus-shell .archive-index .archive-index-heading h2 { font-size: 22px; line-height: 1.35; }
+.plus-shell .archive-index .archive-index-total { padding-left: 20px; }
+.plus-shell .archive-index .archive-index-total strong { font-size: 24px; }
+.plus-shell .category-card .card-art { background: transparent; border-radius: 0; }
+.plus-shell .category-card:hover { box-shadow: none; }
+.plus-shell .category-card.card-selected { background: var(--archive-tone-10); color: var(--archive-ink); }
+.plus-shell .category-card.card-selected .card-name,
+.plus-shell .category-card .card-count { color: var(--archive-ink); }
+.plus-shell .dashboard-page .dashboard-toolbar { background: transparent; box-shadow: none; }
+.plus-shell .dashboard-page .viz-card { animation: none; box-shadow: none; }
+.plus-shell .dashboard-page .stat-tile.hero { background: var(--archive-surface); border-color: var(--archive-border); }
+.plus-shell .dashboard-page .stat-tile { box-shadow: none; background: var(--archive-surface); }
+.plus-shell .dashboard-page .stat-tile .value { font-size: 30px; font-variant-numeric: tabular-nums; }
+.plus-shell .archive-experience .archive-journey {
+    padding: 18px 20px; background: var(--archive-surface); border-radius: var(--ui-radius);
+}
+.plus-shell .archive-experience .archive-journey.is-ready { background: var(--archive-surface); }
+.plus-shell .archive-experience .journey-top { min-height: 0; margin-bottom: 16px; }
+.plus-shell .archive-experience .journey-title { font-size: 18px; font-weight: 600; color: var(--archive-ink); }
+.plus-shell .archive-experience .archive-journey .journey-step { background: transparent; box-shadow: none; }
+.plus-shell .archive-experience .archive-journey .journey-step.is-current { background: var(--archive-tone-10); }
+.plus-shell .archive-editor.archive-experience-form .archive-section {
+    border-top-width: 1px; border-color: var(--archive-border);
+    border-radius: var(--ui-radius); box-shadow: none; animation: none;
+}
+.plus-shell .archive-editor.archive-experience-form .archive-section:focus-within { box-shadow: none; }
+.plus-shell .archive-editor.archive-experience-form .section-title .step { background: transparent; border: 0; box-shadow: none; color: var(--archive-link); }
+.plus-shell .archive-experience .section-title h2 { font-size: var(--ui-heading); font-weight: 600; }
+.plus-shell .archive-experience .section-title p { font-size: 13px; color: var(--archive-muted); }
+.plus-shell .archive-modal .panel-heading.archive-modal-heading { background: var(--archive-surface); }
+.plus-shell .archive-editor.archive-experience-form .btn.archive-close-button {
+    background: var(--archive-surface); border: 1px solid var(--archive-border); color: var(--archive-ink); box-shadow: none;
+}
+.plus-shell .archive-editor.archive-experience-form .btn.archive-close-button:hover { background: var(--archive-paper); }
+.plus-shell .category-panel .panel-list li { animation: none; }
+.plus-shell .category-panel .row-icon { background: transparent; box-shadow: none; }
+.plus-shell .archive-detail-page .detail-hero,
+.plus-shell .archive-detail-page .detail-section { box-shadow: none; }
+.plus-shell .state { padding: 28px 16px; }
+.plus-shell .state-icon { background: transparent; box-shadow: none; }
+.plus-shell .telusur-panel .telusur-header { background: var(--archive-nav); }
+.plus-shell :is(.menu-form,.menu-preview-modal) { background: var(--archive-surface); }
+.plus-shell .menu-manager .tree-row::before { background: var(--archive-tone-10); transform: none; }
+.plus-shell .menu-manager .menu-configure:hover { box-shadow: none; }
+@media (max-width: 760px) {
+    .plus-shell .archive-index .archive-index-heading h2 { font-size: 18px; }
+    .plus-shell .archive-index .archive-index-total strong { font-size: 20px; }
+    .plus-shell .archive-experience .archive-journey { padding: 16px; }
+    .plus-shell .table-wrap table tbody td { padding: 12px 14px; }
+}

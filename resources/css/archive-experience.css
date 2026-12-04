@@ -1,0 +1,1028 @@
+/* Keep motion on decoration and feedback, so the form remains still while typing. */
+.plus-shell .archive-experience {
+    --journey-blue: var(--archive-tone-4);
+    --journey-green: #16765b;
+    --journey-ink: var(--archive-tone-2);
+    --journey-muted: var(--archive-tone-3);
+    min-width: 0;
+}
+.plus-shell .archive-experience .archive-journey {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    margin-bottom: 20px;
+    padding: 22px 24px 18px;
+    border: 1px solid var(--archive-tone-9);
+    border-radius: 16px;
+    background:
+        radial-gradient(ellipse at 100% 0, var(--archive-tone-9) 0, transparent 55%),
+        linear-gradient(120deg, var(--archive-tone-10), var(--archive-tone-10));
+    color: var(--journey-ink);
+    transition:
+        border-color 240ms ease,
+        background-color 240ms ease;
+}
+.plus-shell .archive-experience .archive-journey.is-ready {
+    border-color: #b9dece;
+    background:
+        radial-gradient(ellipse at 100% 0, #d9f0e6 0, transparent 55%), #f6fcf9;
+}
+.plus-shell .archive-experience .journey-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px;
+    min-height: 82px;
+    margin-bottom: 18px;
+}
+.plus-shell .archive-experience .journey-intro {
+    min-width: 0;
+    position: relative;
+    z-index: 1;
+}
+.plus-shell .archive-experience .journey-eyebrow {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    color: var(--journey-blue);
+    margin-bottom: 8px;
+    font-size: 10px;
+    font-weight: 700;
+    letter-spacing: 0.09em;
+    text-transform: uppercase;
+}
+.plus-shell .archive-experience .journey-eyebrow small {
+    font-size: inherit;
+}
+.plus-shell .archive-experience .journey-title {
+    margin: 0 0 7px;
+    color: var(--archive-tone-2);
+    font-size: clamp(19px, 2.4vw, 25px);
+    font-weight: 700;
+    line-height: 1.25;
+    letter-spacing: -0.5px;
+}
+.plus-shell .archive-experience .journey-art {
+    position: relative;
+    width: 98px;
+    height: 90px;
+    flex: 0 0 98px;
+    transform: translate(var(--surface-x, 0px), var(--surface-y, 0px));
+    transition: transform 220ms ease-out;
+    pointer-events: none;
+}
+.plus-shell .archive-experience .journey-art > span {
+    position: absolute;
+    inset: 10px 17px;
+    border: 1px solid var(--archive-tone-8);
+    background: color-mix(in srgb, var(--archive-tone-10) 70.2%, transparent);
+    border-radius: 17px;
+    transform: rotate(-18deg);
+}
+.plus-shell .archive-experience .journey-art > .journey-add-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    filter: drop-shadow(0 4px 6px color-mix(in srgb, var(--archive-tone-4) 11.0%, transparent));
+}
+.plus-shell .archive-experience .journey-art > span:nth-child(2) {
+    transform: rotate(10deg);
+    background: #ffffffb3;
+    border-color: var(--archive-tone-9);
+}
+.plus-shell .archive-experience .journey-art > span:nth-child(3) {
+    transform: rotate(-3deg);
+    background: #fff;
+}
+.plus-shell .archive-experience .journey-art > svg {
+    position: absolute;
+    top: 29px;
+    left: 32px;
+    width: 34px;
+    height: 34px;
+    color: var(--archive-tone-4);
+    transform: rotate(-3deg);
+    filter: drop-shadow(0 3px 4px color-mix(in srgb, var(--archive-tone-4) 11.0%, transparent));
+}
+.plus-shell .archive-experience .is-ready .journey-art > svg {
+    color: var(--journey-green);
+}
+.plus-shell .archive-experience .journey-meter-label {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 12px;
+    margin-bottom: 9px;
+    color: var(--archive-tone-4);
+    font-size: 11px;
+}
+.plus-shell .archive-experience .journey-meter-label strong {
+    font-weight: 600;
+}
+.plus-shell .archive-experience .journey-meter-label > span {
+    flex: 0 0 auto;
+    color: var(--journey-blue);
+    font-size: 15px;
+    font-weight: 750;
+    font-variant-numeric: tabular-nums;
+}
+.plus-shell .archive-experience .journey-track {
+    height: 7px;
+    overflow: hidden;
+    border-radius: 20px;
+    background: var(--archive-tone-9);
+}
+.plus-shell .archive-experience .journey-track > span {
+    display: block;
+    height: 100%;
+    border-radius: inherit;
+    background: linear-gradient(90deg, var(--archive-tone-5), var(--archive-tone-4));
+    transition:
+        width 480ms cubic-bezier(0.2, 0.7, 0.2, 1),
+        background 240ms ease;
+}
+.plus-shell .archive-experience .is-ready .journey-track > span {
+    background: linear-gradient(90deg, #3a9f83, #16765b);
+}
+.plus-shell .archive-experience .is-ready .journey-meter-label > span {
+    color: var(--journey-green);
+}
+.plus-shell .archive-experience .journey-steps {
+    display: grid;
+    grid-template-columns: repeat(var(--journey-step-count, 3), minmax(0, 1fr));
+    gap: 8px;
+    margin-top: 16px;
+}
+.plus-shell .archive-experience .journey-step {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    min-height: 58px;
+    padding: 9px 10px;
+    border: 1px solid var(--archive-tone-9);
+    border-radius: 10px;
+    background: #ffffff80;
+    color: var(--archive-tone-3);
+    text-align: left;
+    font: inherit;
+    cursor: pointer;
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+.plus-shell .archive-experience .journey-step:hover {
+    border-color: var(--archive-tone-8);
+    background: #fff;
+}
+.plus-shell .archive-experience .journey-step.is-current {
+    border-color: var(--archive-tone-8);
+    background: #fff;
+    box-shadow: 0 2px 6px color-mix(in srgb, var(--archive-tone-3) 12.5%, transparent);
+    color: var(--archive-tone-4);
+}
+.plus-shell .archive-experience .journey-step-icon {
+    display: grid;
+    place-items: center;
+    width: 30px;
+    height: 30px;
+    flex: 0 0 30px;
+    border-radius: 50%;
+    background: var(--archive-tone-9);
+    color: var(--archive-tone-3);
+}
+.plus-shell .archive-experience .classification-icon,
+.plus-shell .archive-experience .archive-information-icon,
+.plus-shell .archive-experience .document-file-icon {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+.plus-shell .archive-experience .journey-step.is-current .journey-step-icon {
+    background: var(--archive-tone-10);
+    color: var(--archive-tone-4);
+    box-shadow: 0 0 0 3px var(--archive-tone-10);
+}
+.plus-shell .archive-experience .journey-step.is-complete {
+    background: #f4fbf7;
+    border-color: #c5e0d3;
+    color: var(--journey-green);
+}
+.plus-shell .archive-experience .journey-step.is-complete .journey-step-icon {
+    background: #16765b;
+    color: #fff;
+    animation: journey-check-in 240ms ease-out;
+}
+.plus-shell .archive-experience .journey-step-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+}
+.plus-shell .archive-experience .journey-step-copy strong {
+    font-size: 11px;
+    font-weight: 650;
+    line-height: 1.3;
+    overflow-wrap: anywhere;
+}
+.plus-shell .archive-experience .journey-step-copy small {
+    font-size: 10px;
+    line-height: 1.35;
+    color: var(--archive-tone-3);
+}
+.plus-shell
+    .archive-experience
+    .journey-step.is-complete
+    .journey-step-copy
+    small {
+    color: #398269;
+}
+.plus-shell .archive-editor.archive-experience-form {
+    gap: 0;
+}
+.plus-shell .archive-editor.archive-experience-form .archive-inputs {
+    border: 0;
+    padding: 0;
+    margin: 0;
+    min-width: 0;
+}
+.plus-shell .archive-experience .sr-only {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.plus-shell .archive-editor.archive-experience-form .form-main {
+    min-width: 0;
+    padding-bottom: 4px;
+}
+.plus-shell .archive-editor.archive-experience-form .archive-section {
+    padding: 20px;
+    margin-bottom: 16px;
+    border: 1px solid var(--archive-tone-9);
+    border-radius: 12px;
+    background: #fff;
+    box-shadow: none;
+    animation: none;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-section:focus-within {
+    border-color: var(--archive-tone-8);
+    box-shadow: 0 0 0 3px var(--archive-tone-10);
+}
+.plus-shell .archive-editor.archive-experience-form .section-title {
+    align-items: center;
+    gap: 11px;
+    padding-bottom: 14px;
+    margin-bottom: 17px;
+    border-bottom: 1px solid var(--archive-tone-9);
+}
+.plus-shell .archive-editor.archive-experience-form .section-title > div {
+    min-width: 0;
+}
+.plus-shell .archive-editor.archive-experience-form .section-title h2 {
+    margin: 0;
+    color: var(--archive-tone-2);
+    font-size: 14px;
+    font-weight: 650;
+    line-height: 1.4;
+}
+.plus-shell .archive-editor.archive-experience-form .section-title p {
+    color: var(--archive-tone-3);
+    font-size: 11px;
+    line-height: 1.5;
+    margin: 4px 0 0;
+}
+.plus-shell .archive-editor.archive-experience-form .section-title .step {
+    width: 35px;
+    height: 35px;
+    flex: 0 0 35px;
+    border-radius: 10px;
+    background: var(--archive-tone-10);
+    color: var(--archive-tone-4);
+}
+.plus-shell .archive-editor.archive-experience-form .section-kicker {
+    display: block;
+    margin-bottom: 3px;
+    font-size: 9px;
+    font-weight: 700;
+    color: var(--archive-tone-3);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+}
+.plus-shell .archive-editor.archive-experience-form .section-completion {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    margin-left: auto;
+    flex: 0 0 auto;
+    padding: 5px 8px;
+    border-radius: 20px;
+    font-size: 10px;
+    font-weight: 600;
+    color: var(--archive-tone-3);
+    background: var(--archive-tone-10);
+    white-space: nowrap;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .section-completion.is-complete {
+    color: #16765b;
+    background: #eaf7ef;
+}
+.plus-shell .archive-editor.archive-experience-form .form-grid {
+    gap: 18px 16px;
+}
+.plus-shell .archive-editor.archive-experience-form .form-grid > * {
+    min-width: 0;
+}
+.plus-shell .archive-editor.archive-experience-form label {
+    color: var(--archive-tone-3);
+    font-size: 12px;
+    line-height: 1.5;
+}
+.plus-shell .archive-editor.archive-experience-form label > b {
+    color: var(--archive-tone-4);
+}
+.plus-shell .archive-editor.archive-experience-form .field-label {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    margin-bottom: 7px;
+}
+.plus-shell .archive-editor.archive-experience-form .field-label svg {
+    color: var(--archive-tone-3);
+    flex: 0 0 auto;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    :is(
+        input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+        select,
+        textarea
+    ) {
+    min-height: 43px;
+    width: 100%;
+    min-width: 0;
+    padding: 10px 12px;
+    border-color: var(--archive-tone-8);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--archive-tone-2);
+    font-size: 13px;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    :is(input, select, textarea)::placeholder {
+    color: var(--archive-tone-3);
+    font-weight: 400;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    :is(input, select, textarea):focus {
+    border-color: var(--archive-tone-5);
+    outline: 3px solid var(--archive-tone-9);
+    outline-offset: 0;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    :is(input, select, textarea):disabled {
+    background: var(--archive-tone-10);
+    color: var(--archive-tone-3);
+    cursor: not-allowed;
+}
+.plus-shell .archive-editor.archive-experience-form .field-hint {
+    display: block;
+    margin: 6px 0 0;
+    color: var(--archive-tone-3);
+    font-size: 10px;
+    font-weight: 400;
+    line-height: 1.5;
+}
+.plus-shell .archive-editor.archive-experience-form .field-complete {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #16765b;
+    margin-left: 5px;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .metadata-field.is-complete
+    > label
+    .field-complete {
+    animation: journey-check-in 240ms ease-out;
+}
+.plus-shell .archive-editor.archive-experience-form .archive-optional {
+    scroll-margin-top: 92px;
+    margin-top: 20px;
+    border-top: 1px solid var(--archive-tone-9);
+    padding-top: 4px;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-optional
+    > summary {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-height: 56px;
+    padding: 10px 0;
+    color: var(--archive-tone-3);
+    cursor: pointer;
+    list-style: none;
+    border-radius: 6px;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-optional
+    > summary::-webkit-details-marker {
+    display: none;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-optional
+    > summary
+    > svg {
+    flex: 0 0 auto;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-optional
+    > summary
+    > svg:last-child {
+    margin-left: auto;
+    transition: transform 180ms ease;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-optional[open]
+    > summary
+    > svg:last-child {
+    transform: rotate(180deg);
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-optional
+    > summary:focus-visible {
+    outline: 2px solid var(--archive-tone-6);
+    outline-offset: 3px;
+}
+.plus-shell .archive-editor.archive-experience-form .optional-summary-copy {
+    display: flex;
+    flex-direction: column;
+    gap: 3px;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .optional-summary-copy
+    strong {
+    font-size: 12px;
+    color: var(--archive-tone-3);
+    font-weight: 600;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .optional-summary-copy
+    small {
+    color: var(--archive-tone-3);
+    font-size: 10px;
+    line-height: 1.4;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-optional
+    > .form-grid {
+    padding-top: 12px;
+}
+.plus-shell .archive-editor.archive-experience-form .choice-group {
+    gap: 8px;
+}
+.plus-shell .archive-editor.archive-experience-form .choice {
+    min-height: 40px;
+    padding: 8px 10px;
+    border: 1px solid var(--archive-tone-9);
+    border-radius: 8px;
+    background: var(--archive-tone-10);
+}
+.plus-shell .archive-editor.archive-experience-form .choice:has(input:checked) {
+    border-color: var(--archive-tone-8);
+    background: var(--archive-tone-10);
+    color: var(--archive-tone-4);
+}
+.plus-shell .archive-editor.archive-experience-form .choice input {
+    accent-color: var(--archive-tone-4);
+}
+.plus-shell .archive-editor.archive-experience-form .archive-dropzone {
+    position: relative;
+    min-height: 194px;
+    gap: 8px;
+    margin: 0;
+    padding: 24px 16px;
+    text-align: center;
+    border: 1px dashed var(--archive-tone-8);
+    border-radius: 12px;
+    background: var(--archive-tone-10);
+    color: var(--archive-tone-4);
+    transition:
+        background-color 180ms ease,
+        border-color 180ms ease,
+        box-shadow 180ms ease;
+}
+.plus-shell .archive-editor.archive-experience-form .archive-dropzone:hover,
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-dropzone:focus-within,
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-dropzone.is-dragging {
+    border-color: var(--archive-tone-5);
+    background: var(--archive-tone-10);
+    box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--archive-tone-5) 12.5%, transparent);
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-dropzone:focus-within {
+    outline: 3px solid var(--archive-tone-9);
+    outline-offset: 3px;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-dropzone.has-files {
+    min-height: 150px;
+}
+.plus-shell .archive-editor.archive-experience-form .upload-orbit {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    margin-bottom: 3px;
+    border: 1px solid var(--archive-tone-9);
+    border-radius: 15px;
+    background: #fff;
+    color: var(--archive-tone-4);
+    box-shadow: 0 4px 12px color-mix(in srgb, var(--archive-tone-4) 4.7%, transparent);
+    transition:
+        transform 200ms ease,
+        box-shadow 200ms ease;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-dropzone.is-dragging
+    .upload-orbit {
+    transform: translateY(-4px);
+    box-shadow: 0 6px 14px color-mix(in srgb, var(--archive-tone-4) 11.0%, transparent);
+}
+.plus-shell .archive-editor.archive-experience-form .archive-dropzone > strong {
+    color: var(--archive-tone-3);
+    font-size: 12px;
+    line-height: 1.5;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-dropzone
+    > span:not(.upload-orbit):not(.upload-choose) {
+    color: var(--archive-tone-3);
+    font-size: 11px;
+    line-height: 1.5;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-dropzone
+    .upload-choose {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: 6px;
+    min-height: 40px;
+    padding: 8px 14px;
+    border: 1px solid var(--archive-tone-9);
+    border-radius: 8px;
+    background: #fff;
+    color: var(--archive-tone-4);
+    font-size: 12px;
+    font-weight: 600;
+}
+.plus-shell .archive-editor.archive-experience-form .archive-dropzone small {
+    color: var(--archive-tone-3);
+    font-size: 10px;
+    line-height: 1.5;
+}
+.plus-shell .archive-editor.archive-experience-form input.archive-file-input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    min-height: 0;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+    border: 0;
+}
+.plus-shell .archive-editor.archive-experience-form .archive-file-row {
+    align-items: center;
+    gap: 10px;
+    padding: 10px 12px;
+    border: 1px solid #dce7e0;
+    border-radius: 9px;
+    background: #fbfefc;
+}
+.plus-shell .archive-editor.archive-experience-form .file-kind {
+    display: grid;
+    place-items: center;
+    width: 35px;
+    height: 40px;
+    flex: 0 0 35px;
+    border: 1px solid #d9e7df;
+    border-radius: 8px;
+    background: #f0f7f3;
+    color: #4a8670;
+}
+.plus-shell .archive-editor.archive-experience-form .file-details {
+    display: flex;
+    flex-direction: column;
+    gap: 4px;
+    min-width: 0;
+    flex: 1;
+}
+.plus-shell .archive-editor.archive-experience-form .file-details strong {
+    color: #364f45;
+    font-size: 12px;
+    font-weight: 600;
+    overflow-wrap: anywhere;
+    line-height: 1.4;
+}
+.plus-shell .archive-editor.archive-experience-form .file-details small {
+    margin: 0;
+    color: #6f8377;
+    font-size: 10px;
+    white-space: normal;
+    line-height: 1.4;
+}
+.plus-shell .archive-editor.archive-experience-form .file-remove {
+    display: grid;
+    place-items: center;
+    width: 40px;
+    height: 40px;
+    flex: 0 0 40px;
+    border: 0;
+    border-radius: 8px;
+    background: transparent;
+    color: #778a80;
+    cursor: pointer;
+}
+.plus-shell .archive-editor.archive-experience-form .file-remove:hover {
+    background: #fdefed;
+    color: #b64438;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .metadata-field
+    .selected-file
+    > span {
+    flex: 1;
+}
+.plus-shell .archive-editor.archive-experience-form .is-spinning {
+    animation: spin 1s linear infinite;
+}
+.plus-shell .archive-editor.archive-experience-form .archive-file-error {
+    display: flex;
+    align-items: flex-start;
+    gap: 7px;
+    padding: 10px 12px;
+    margin-top: 10px;
+    border: 1px solid #f0cec9;
+    border-radius: 8px;
+    color: #a64034;
+    background: #fff5f3;
+    font-size: 11px;
+    line-height: 1.5;
+}
+.plus-shell .archive-editor.archive-experience-form .archive-file-error svg {
+    flex: 0 0 auto;
+}
+.plus-shell .archive-editor.archive-experience-form .archive-savebar {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    position: sticky;
+    bottom: 58px;
+    z-index: 4;
+    margin-top: 0;
+    padding: 14px 16px;
+    border: 1px solid var(--archive-tone-9);
+    border-radius: 12px;
+    background: #fffffffa;
+    box-shadow: 0 -5px 20px -10px color-mix(in srgb, var(--archive-tone-3) 16.9%, transparent);
+}
+.plus-shell
+    .archive-modal
+    .archive-editor.archive-experience-form
+    .archive-savebar {
+    bottom: 0;
+}
+.plus-shell .archive-editor.archive-experience-form .savebar-status {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+    color: var(--archive-tone-5);
+}
+.plus-shell .archive-editor.archive-experience-form .savebar-status > svg {
+    flex: 0 0 auto;
+}
+.plus-shell .archive-editor.archive-experience-form .savebar-status strong {
+    display: block;
+    color: var(--archive-tone-3);
+    font-size: 12px;
+    font-weight: 650;
+    line-height: 1.5;
+}
+.plus-shell .archive-editor.archive-experience-form .savebar-status p {
+    margin: 3px 0 0;
+    color: var(--archive-tone-3);
+    font-size: 10px;
+    line-height: 1.45;
+}
+.plus-shell .archive-experience .savebar-buttons {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 8px;
+    flex: 0 0 auto;
+}
+.plus-shell .archive-experience .btn.archive-close-button {
+    background: #b42318;
+    border-color: #b42318;
+    color: #fff;
+}
+.plus-shell .archive-experience .btn.archive-close-button:hover {
+    background: #912018;
+    border-color: #912018;
+}
+.plus-shell .archive-editor.archive-experience-form .archive-savebar .btn {
+    justify-content: center;
+    min-height: 42px;
+    border-radius: 8px;
+    font-size: 12px;
+    gap: 7px;
+    padding: 10px 14px;
+}
+.plus-shell .archive-editor.archive-experience-form .archive-savebar .primary {
+    background: var(--archive-tone-4);
+    border-color: var(--archive-tone-4);
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-savebar
+    .primary:hover {
+    background: var(--archive-tone-3);
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-savebar
+    .primary.is-ready {
+    background: #16765b;
+    border-color: #16765b;
+    box-shadow: 0 3px 10px #16765b21;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-savebar
+    .primary.is-ready:hover {
+    background: #116047;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .archive-savebar
+    .btn:disabled {
+    opacity: 0.6;
+    cursor: wait;
+}
+.plus-shell .archive-modal-body {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+    overflow: clip;
+}
+.plus-shell .archive-modal .archive-modal-heading {
+    flex-shrink: 0;
+}
+.plus-shell .archive-modal-body > .archive-experience {
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+}
+.plus-shell .archive-modal .archive-journey {
+    flex-shrink: 0;
+}
+/* Only the fields scroll; the progress panel stays above this scrollport. */
+.plus-shell .archive-modal .archive-experience-form .archive-optional {
+    scroll-margin-top: 12px;
+}
+.plus-shell .archive-modal .archive-experience-form {
+    min-height: 0;
+    overflow-y: auto;
+    overscroll-behavior: contain;
+    scroll-padding-bottom: 110px;
+    padding: 5px;
+    margin: -5px;
+}
+@keyframes journey-check-in {
+    from {
+        opacity: 0.6;
+        scale: 0.86;
+    }
+    to {
+        opacity: 1;
+        scale: 1;
+    }
+}
+@media (max-width: 760px) {
+    .plus-shell .archive-experience .archive-journey {
+        padding: 18px;
+    }
+    .plus-shell .archive-experience .journey-top {
+        gap: 10px;
+    }
+    .plus-shell .archive-experience .journey-art {
+        width: 72px;
+        flex-basis: 72px;
+        height: 82px;
+    }
+    .plus-shell .archive-experience .journey-art > span {
+        inset: 13px 6px;
+    }
+    .plus-shell .archive-experience .journey-art > svg {
+        top: 29px;
+        left: 21px;
+        width: 31px;
+        height: 31px;
+    }
+    .plus-shell .archive-experience .journey-step {
+        gap: 6px;
+        padding: 8px;
+    }
+    .plus-shell .archive-experience .journey-step-icon {
+        width: 27px;
+        height: 27px;
+        flex-basis: 27px;
+    }
+    .plus-shell .archive-editor.archive-experience-form .archive-savebar {
+        bottom: 58px;
+    }
+}
+@media (max-width: 540px) {
+    .plus-shell .archive-experience .archive-journey {
+        padding: 17px 14px 14px;
+        margin-bottom: 16px;
+    }
+    .plus-shell .archive-experience .journey-top {
+        min-height: 0;
+        margin-bottom: 12px;
+    }
+    .plus-shell .archive-experience .journey-intro {
+        padding-right: 4px;
+    }
+    .plus-shell .archive-experience .journey-title {
+        font-size: 19px;
+        margin-bottom: 5px;
+    }
+    .plus-shell .archive-experience .journey-art {
+        display: none;
+    }
+    .plus-shell .archive-experience .journey-meter-label {
+        font-size: 10px;
+    }
+    .plus-shell .archive-experience .journey-steps {
+        gap: 5px;
+        margin-top: 14px;
+    }
+    .plus-shell .archive-experience .journey-step {
+        flex-direction: column;
+        justify-content: flex-start;
+        text-align: center;
+        padding: 9px 3px;
+        gap: 7px;
+        border-radius: 8px;
+    }
+    .plus-shell .archive-experience .journey-step-copy {
+        gap: 3px;
+        align-items: center;
+    }
+    .plus-shell .archive-experience .journey-step-copy strong {
+        font-size: 10px;
+        line-height: 1.35;
+    }
+    .plus-shell .archive-experience .journey-step-copy small {
+        display: none;
+    }
+    .plus-shell .archive-editor.archive-experience-form .archive-section {
+        padding: 16px 14px;
+    }
+    .plus-shell .archive-editor.archive-experience-form .section-title {
+        gap: 8px;
+        align-items: flex-start;
+    }
+    .plus-shell .archive-editor.archive-experience-form .section-title .step {
+        width: 30px;
+        height: 32px;
+        flex-basis: 30px;
+        border-radius: 8px;
+    }
+    .plus-shell .archive-editor.archive-experience-form .section-title h2 {
+        font-size: 13px;
+    }
+    .plus-shell .archive-editor.archive-experience-form .section-title p {
+        font-size: 10px;
+    }
+    .plus-shell .archive-editor.archive-experience-form .section-completion {
+        padding: 4px 6px;
+        font-size: 9px;
+    }
+    .plus-shell .archive-editor.archive-experience-form .form-grid {
+        grid-template-columns: minmax(0, 1fr);
+        gap: 16px;
+    }
+    .plus-shell .archive-editor.archive-experience-form .archive-dropzone {
+        min-height: 180px;
+        padding: 20px 12px;
+    }
+    .plus-shell .archive-editor.archive-experience-form .archive-savebar {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+        padding: 12px;
+    }
+    .plus-shell .archive-editor.archive-experience-form .savebar-status {
+        gap: 7px;
+    }
+    .plus-shell .archive-editor.archive-experience-form .savebar-status p {
+        margin-top: 1px;
+    }
+    .plus-shell .archive-editor.archive-experience-form .savebar-buttons {
+        width: 100%;
+        gap: 7px;
+    }
+    .plus-shell .archive-editor.archive-experience-form .archive-savebar .btn {
+        padding: 9px 10px;
+        font-size: 11px;
+        flex: 0 0 auto;
+    }
+    .plus-shell .archive-modal .archive-experience-form {
+        scroll-padding-bottom: 150px;
+    }
+}
+.plus-shell .archive-experience .journey-title:last-child {
+    margin-bottom: 0;
+}
+.plus-shell
+    .archive-editor.archive-experience-form
+    .section-title.section-title-compact {
+    align-items: center;
+    min-height: 35px;
+}
+@media (prefers-reduced-motion: reduce) {
+    .plus-shell .archive-experience .journey-art {
+        transform: none;
+    }
+    .plus-shell .archive-experience *,
+    .plus-shell .archive-editor.archive-experience-form * {
+        animation: none;
+        transition: none;
+        scroll-behavior: auto;
+    }
+    .plus-shell
+        .archive-editor.archive-experience-form
+        .archive-dropzone.is-dragging
+        .upload-orbit {
+        transform: none;
+    }
+}
+
+/* Edit menyajikan form yang sama dengan hierarki lebih ringkas. */
+.plus-shell .archive-edit-mode .archive-experience-form { margin-top: 0; }
+.plus-shell .archive-edit-mode .archive-editor.archive-experience-form .archive-section { box-shadow: none; border-radius: 0; border: 0; border-bottom: 1px solid var(--archive-tone-9); }
+.plus-shell .archive-edit-mode .archive-editor.archive-experience-form .section-completion { display: none; }
+.plus-shell .archive-edit-mode .archive-savebar { bottom: 0; }
+.plus-shell .edit-discard { position: sticky; bottom: 78px; z-index: 4; padding: 16px 20px; background: #fff7ee; border-top: 1px solid #efd6b5; display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.plus-shell .edit-discard p { margin: 0; font-size: 13px; color: #6c4a23; }
+.plus-shell .edit-discard > div { display: flex; flex-wrap: wrap; gap: 8px; }
+@media (max-width: 600px) { .plus-shell .edit-discard { flex-direction: column; align-items: flex-start; bottom: 95px; } }
+
+.plus-shell .archive-edit-mode .archive-editor.archive-experience-form .section-title p,
+.plus-shell .archive-edit-mode .archive-editor.archive-experience-form .archive-optional summary small { display: none; }
+.plus-shell .archive-edit-mode .btn.archive-close-button { background: transparent; border: 1px solid var(--archive-tone-8); color: var(--archive-tone-3); box-shadow: none; }
+.plus-shell .archive-edit-mode .btn.archive-close-button:hover { background: var(--archive-tone-9); color: var(--archive-tone-2); }

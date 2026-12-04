@@ -1,0 +1,36 @@
+.modal { position: relative; }
+.dashboard-stage { position: relative; }
+.mechanical-eyelids {
+  position: absolute; inset: 0; overflow: hidden; border-radius: inherit;
+  pointer-events: none; z-index: 20; --blink-light-x: 58%;
+  contain: paint;
+}
+.mechanical-eyelids[hidden] { display: none; }
+.mechanical-eyelids-page { position: fixed; z-index: 45; inset: auto; border-radius: 0; }
+.mechanical-lid {
+  position: absolute; left: -2%; width: 104%; height: calc(50% + 1px);
+  background: radial-gradient(ellipse at var(--blink-light-x) 100%, var(--archive-tone-3) 0, transparent 65%), linear-gradient(150deg, var(--archive-tone-2), var(--archive-tone-2));
+  will-change: transform;
+}
+.mechanical-lid-upper { top: 0; box-shadow: 0 6px 20px color-mix(in srgb, var(--archive-tone-1) 18.8%, transparent); }
+.mechanical-lid-lower { bottom: 0; background: radial-gradient(ellipse at var(--blink-light-x) 0, var(--archive-tone-3) 0, transparent 65%), linear-gradient(30deg, var(--archive-tone-2), var(--archive-tone-2)); box-shadow: 0 -6px 20px color-mix(in srgb, var(--archive-tone-1) 18.8%, transparent); }
+.mechanical-lid::after {
+  content: ''; position: absolute; left: 8%; right: 8%; bottom: 0; height: 1px;
+  background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--archive-tone-7) 50.2%, transparent) 25%, #ebd5a2c0 50%, color-mix(in srgb, var(--archive-tone-7) 50.2%, transparent) 75%, transparent);
+}
+.mechanical-lid-lower::after { top: 0; bottom: auto; }
+.mechanical-eyelids-popup .mechanical-lid { background: radial-gradient(ellipse at var(--blink-light-x) 50%, var(--archive-tone-9), var(--archive-tone-10) 70%); }
+.mechanical-eyelids-popup .mechanical-lid::after { background: linear-gradient(90deg, transparent, color-mix(in srgb, var(--archive-tone-3) 56.5%, transparent), #bda16d90, transparent); }
+.mechanical-depth {
+  position: absolute; inset: 0; z-index: 5; overflow: hidden; border-radius: inherit;
+  pointer-events: none; opacity: 0;
+  background: radial-gradient(ellipse at var(--depth-x, 50%) var(--depth-y, 30%), color-mix(in srgb, var(--archive-tone-6) 4.7%, transparent), transparent 60%);
+  box-shadow: inset 0 1px 0 #ffffff80;
+  transition: opacity 240ms ease;
+}
+@media (prefers-reduced-motion: reduce) {
+  .mechanical-eyelids, .mechanical-depth { display: none; }
+}
+@media print {
+  .mechanical-eyelids, .mechanical-depth { display: none; }
+}
